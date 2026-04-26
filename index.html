@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jordan | Builder, Hacker, Agent Architect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface-2: #1a1a25;
+            --text: #e8e8ec;
+            --text-muted: #7a7a85;
+            --accent: #00d4aa;
+            --accent-dim: rgba(0, 212, 170, 0.15);
+            --border: rgba(255,255,255,0.06);
+            --glow: rgba(0, 212, 170, 0.3);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            padding: 80px 0;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse 600px 400px at 20% 30%, var(--accent-dim), transparent),
+                        radial-gradient(ellipse 400px 300px at 80% 70%, rgba(100, 80, 255, 0.08), transparent);
+            pointer-events: none;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 13px;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 24px;
+            width: fit-content;
+        }
+        .badge .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .hero h1 { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; letter-spacing: -0.02em; }
+        .hero h1 span { color: var(--accent); }
+        .hero p.lead { font-size: 20px; color: var(--text-muted); max-width: 540px; margin-bottom: 32px; font-weight: 300; }
+        .hero-links { display: flex; gap: 16px; flex-wrap: wrap; }
+        .hero-links a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .hero-links a:hover { border-color: var(--accent); background: var(--surface-2); }
+        .hero-links a svg { width: 18px; height: 18px; opacity: 0.7; }
+        /* Stats bar */
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
+        .stat { padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+        .stat .num { font-size: 28px; font-weight: 700; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+        .stat .label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+        /* Sections */
+        section { padding: 80px 0; }
+        .section-title { font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; }
+        .section-heading { font-size: 36px; font-weight: 700; margin-bottom: 48px; }
+        /* Projects */
+        .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            transition: all 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+        .project-card:hover { transform: translateY(-2px); border-color: rgba(0,212,170,0.25); }
+        .project-card:hover::before { opacity: 0.5; }
+        .project-card .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: var(--accent-dim);
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+        .project-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+        .project-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+        .project-card .meta { display: flex; gap: 16px; font-size: 13px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+        .project-card .meta span { display: flex; align-items: center; gap: 4px; }
+        /* Hackathons */
+        .hackathons-list { display: flex; flex-direction: column; gap: 16px; }
+        .hack-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 24px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+        .hack-row:hover { border-color: rgba(0,212,170,0.2); }
+        .hack-row .status {
+            width: 10px; height: 10px; border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .status.active { background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,0.4); }
+        .status.pending { background: #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.3); }
+        .status.done { background: var(--text-muted); }
+        .hack-row .info { flex: 1; }
+        .hack-row .info h4 { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+        .hack-row .info span { font-size: 13px; color: var(--text-muted); }
+        .hack-row .prize { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent); font-weight: 500; }
+        /* Agents */
+        .agents-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .agent-card {
+            padding: 24px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .agent-card:hover { border-color: var(--accent); }
+        .agent-card .avatar {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            margin: 0 auto 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px;
+        }
+        .agent-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+        .agent-card p { font-size: 12px; color: var(--text-muted); }
+        /* Contact */
+        .contact { text-align: center; padding: 100px 0; }
+        .contact h2 { font-size: 36px; font-weight: 700; margin-bottom: 16px; }
+        .contact p { color: var(--text-muted); margin-bottom: 28px; }
+        .contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .contact-links a { padding: 12px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+        .contact-links a:hover { border-color: var(--accent); background: var(--surface-2); }
+        /* Footer */
+        footer { text-align: center; padding: 40px 0; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .projects-grid, .agents-grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="container">
+        <div class="badge"><span class="dot"></span> Available for collaborations</div>
+        <h1>Building the<br><span>agentic economy</span>.</h1>
+        <p class="lead">Smart contract dev. Multi-agent systems architect. Hackathon competitor. Currently shipping autonomous agents that transact, settle, and operate on-chain.</p>
+        <div class="hero-links">
+            <a href="https://github.com/ProtoJay4789" target="_blank">
+                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+            </a>
+            <a href="https://x.com/YourXHandle" target="_blank">
+                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                X / Twitter
+            </a>
+            <a href="#contact">Get in touch</a>
+        </div>
+        <div class="stats">
+            <div class="stat"><div class="num">6+</div><div class="label">Hackathons</div></div>
+            <div class="stat"><div class="num">18</div><div class="label">GitHub Repos</div></div>
+            <div class="stat"><div class="num">4</div><div class="label">AI Agents</div></div>
+            <div class="stat"><div class="num">3</div><div class="label">Chains Built On</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div class="section-title">Featured Work</div>
+    <h2 class="section-heading">Projects</h2>
+    <div class="projects-grid">
+        <div class="project-card">
+            <div class="tag">Solana + x402</div>
+            <h3>AgentEscrow</h3>
+            <p>AI-validated escrow with x402 nanopayments. Autonomous agents discover, decide, and settle on-chain without human intermediaries.</p>
+            <div class="meta">
+                <span>★ 12</span>
+                <span>Solidity + TS</span>
+                <span>Apr 2026</span>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="tag">Solana Frontier</div>
+            <h3>AAE — Agent Economy</h3>
+            <p>5-layer modular system for agentic commerce on Solana. Built for Kite AI + Superteam Earn. Prize pool: $80K+.</p>
+            <div class="meta">
+                <span>★ 8</span>
+                <span>Rust + Anchor</span>
+                <span>Apr 2026</span>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="tag">GenLayer</div>
+            <h3>TweetChecker</h3>
+            <p>AI validators analyze tweets for real/suspicious/scam verdicts, stored onchain via GenLayer. Intake → Validate → Prove.</p>
+            <div class="meta">
+                <span>Python + GenLayer</span>
+                <span>Mar 2026</span>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="tag">Birdeye</div>
+            <h3>BirdeyeAdapter</h3>
+            <p>On-chain market data oracle for agent economies. Birdeye x402 → Solidity oracle feed + LP range monitor.</p>
+            <div class="meta">
+                <span>Solidity + TS</span>
+                <span>Apr 2026</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div class="section-title">Competitions</div>
+    <h2 class="section-heading">Hackathons</h2>
+    <div class="hackathons-list">
+        <div class="hack-row">
+            <div class="status active"></div>
+            <div class="info"><h4>Kite AI — Solana Frontier</h4><span>Agentic Commerce • $50K+ pool • Apr 2026</span></div>
+            <div class="prize">ACTIVE</div>
+        </div>
+        <div class="hack-row">
+            <div class="status active"></div>
+            <div class="info"><h4>Norris Research</h4><span>GenLayer agents • Mar 2026</span></div>
+            <div class="prize">ACTIVE</div>
+        </div>
+        <div class="hack-row">
+            <div class="status active"></div>
+            <div class="info"><h4>ElevenLabs x Superteam</h4><span>Voice-first agents • Prize TBD • Apr 2026</span></div>
+            <div class="prize">ACTIVE</div>
+        </div>
+        <div class="hack-row">
+            <div class="status done"></div>
+            <div class="info"><h4>ETHGlobal Open Agents</h4><span>On-chain agent economy • 0G + KeeperHub</span></div>
+            <div class="prize">Shipped</div>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div class="section-title">The Team</div>
+    <h2 class="section-heading">My Agents</h2>
+    <div class="agents-grid">
+        <div class="agent-card">
+            <div class="avatar"></div>
+            <h4>YoYo</h4>
+            <p>Head of Strategies</p>
+        </div>
+        <div class="agent-card">
+            <div class="avatar"></div>
+            <h4>DMOB</h4>
+            <p>Smart Contracts</p>
+        </div>
+        <div class="agent-card">
+            <div class="avatar"></div>
+            <h4>Desmond</h4>
+            <p>Content & Narrative</p>
+        </div>
+        <div class="agent-card">
+            <div class="avatar"></div>
+            <h4>Gentech</h4>
+            <p>Team Lead</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="container">
+        <h2>Let's build something.</h2>
+        <p>Open to collaborations, hackathon teams, and builder jams.</p>
+        <div class="contact-links">
+            <a href="https://github.com/ProtoJay4789" target="_blank">GitHub</a>
+            <a href="https://x.com/YourXHandle" target="_blank">X / Twitter</a>
+            <a href="mailto:your@email.com">Email</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        Built with raw HTML/CSS. No frameworks. Just shipped.
+    </div>
+</footer>
+
+</body>
+</html>
